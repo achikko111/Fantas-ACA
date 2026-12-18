@@ -6,7 +6,7 @@
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
 - 当前版本：1.8.0，versionCode 10800，包名 `com.moonbeam.reader.ink`，标签 `Fantas ACA`。
-- 交付产物：`07_Releases/flutter_arm64/Fantas-ACA-1.8.0-arm64-v1.apk`，SHA-256 见 `07_Releases/SHA256SUMS.txt`。
+- 交付产物：`07_Releases/flutter_arm64/Fantas-ACA-1.8.1-arm64-v2.apk`，SHA-256 见 `07_Releases/SHA256SUMS.txt`。
 - 构建：先 `npx vite build --config vite.mobile.config.ts --outDir <独立资源目录>`，再用 `MOONBEAM_ASSETS_DIR` 指向该目录跑 Gradle `:app:assembleRelease`。详见 `05_Build/03_环境与构建手册.md`。
 - 质量门：`tsc --noEmit -p tsconfig.mobile.json`；`node --test tests/smoke.mjs`；`apksigner verify --verbose`。
 - 未验证项：真机手写手感、OPPO Pencil 2 侧键撤销、CAJ 转换、全量备份恢复跨版本覆盖；均需真机复测，不得写成已验证。
@@ -15,9 +15,9 @@
 
 ## 下载
 
-- 当前版本：1.8.0（versionCode 10800）
-- 安装包：[Fantas-ACA-1.8.0-arm64-v1.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v1.8.0-1/Fantas-ACA-1.8.0-arm64-v1.apk)
-- SHA-256：`3600891720d1590a7b7ba7e0199abc624f55ad12792eead9589bcdbd7a387ded`
+- 当前版本：1.8.1（versionCode 10801）
+- 安装包：[Fantas-ACA-1.8.1-arm64-v2.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v1.8.1-2/Fantas-ACA-1.8.1-arm64-v2.apk)
+- SHA-256：`d654d50bccd0a9268f0db70f1aef56f4cedf9e5968e894fb416a40c8cf4be360`
 - 签名 SHA-1：`cc536f3e22f2ae1baea1d605b3b30d45a58ed80f`
 
 ## 功能
