@@ -5,7 +5,7 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：1.8.0，versionCode 10800，包名 `com.moonbeam.reader.ink`，标签 `Fantas ACA`。
+- 当前版本：1.8.1，versionCode 10801，包名 `com.moonbeam.reader.ink`，标签 `Fantas ACA`。
 - 交付产物：`07_Releases/flutter_arm64/Fantas-ACA-1.8.1-arm64-v2.apk`，SHA-256 见 `07_Releases/SHA256SUMS.txt`。
 - 构建：先 `npx vite build --config vite.mobile.config.ts --outDir <独立资源目录>`，再用 `MOONBEAM_ASSETS_DIR` 指向该目录跑 Gradle `:app:assembleRelease`。详见 `05_Build/03_环境与构建手册.md`。
 - 质量门：`tsc --noEmit -p tsconfig.mobile.json`；`node --test tests/smoke.mjs`；`apksigner verify --verbose`。
