@@ -5,31 +5,32 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：1.10.7，versionCode 11007，包名 `com.moonbeam.reader.ink`，标签 `Fantas ACA`。
-- 交付产物：`07_Releases/flutter_arm64/Fantas-ACA-1.10.7-arm64-v9.apk`，SHA-256 见 `07_Releases/SHA256SUMS.txt`。
-- 构建：先 `npx vite build --config vite.mobile.config.ts --outDir <独立资源目录>`，再用 `MOONBEAM_ASSETS_DIR` 指向该目录跑 Gradle `:app:assembleRelease`。详见 `05_Build/03_环境与构建手册.md`。
-- 质量门：`tsc --noEmit -p tsconfig.mobile.json`；`node --test tests/smoke.mjs`；`apksigner verify --verbose`。
-- 未验证项：真机手写手感、OPPO Pencil 2 侧键撤销、CAJ 转换；1.10.7 的手机竖屏锁定与 3 列观感、平板竖屏 4 列与横屏 6 列观感、平板旋转不重载；1.10.6 的手写垃圾桶删除确认悬浮窗与长按重开选项、清空后下一轮手写撤销恢复、旧库 v7→v8 升级读写、笔记页三段排序、正文单击与全屏按钮分离；1.10.4 的正文角标显示与点击、PDF 灰色荧光位置、快捷导出分享面板与剪贴板写入、首页 6 列观感、Bing 摘要解码、恢复校验；1.9.1–1.9.3 的沉浸胶囊、深色反色、联网搜索、大页数 PDF 内存表现、手动笔记与笔记分组、全量导入确认弹窗与原子恢复均未真机复测，不得写成已验证。
+- 当前版本：手机版 2.1.5（versionCode 20105，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）；平板版 2.1.0（versionCode 20100，包名 `com.fantas.aca`，标签 `Fantas ACA`）。
+- 交付产物：手机版 `Fantas-ACA-Phone-2.1.5-arm64-v10.apk`、平板版 `Fantas-ACA-2.1.0-arm64-v10.apk`，SHA-256 见下方与 `07_Releases/SHA256SUMS.txt`。
+- 构建：`node scripts/build-android.mjs --target=phone`（手机版）或 `--target=tablet`（平板版）；也可用 `npx vite build --config vite.phone.config.ts` / `vite.mobile.config.ts` 后再交给 Gradle。
+- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（81 项）；`apksigner verify --verbose`。
+- 未验证项：真实压感笔书写与笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复、部分机型系统栏与手势返回细节尚未真机复测；手机版 2.1.5 与平板版 2.1.0 已完成 Android 模拟器检查，不得写成真机已验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：1.10.7（versionCode 11007）
-- 安装包：[Fantas-ACA-1.10.7-arm64-v9.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v1.10.7-9/Fantas-ACA-1.10.7-arm64-v9.apk)
-- SHA-256：`2e26dc12c1ef0d24d24d9b5dd5a20099520ae697f6d2dfeda3b927707edbe86c`
+- 当前版本：2.1.5（build 10，Tag `v2.1.5-10`）
+- 手机版 2.1.5（`com.fantas.aca.phone`，versionCode 20105）：[Fantas-ACA-Phone-2.1.5-arm64-v10.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.1.5-10/Fantas-ACA-Phone-2.1.5-arm64-v10.apk)
+  - SHA-256：`96711CB233C4322331DAD82CAB93C3C4737B8211728F983F3ADA93AE70B5371F`
+- 平板版 2.1.0（`com.fantas.aca`，versionCode 20100）：[Fantas-ACA-2.1.0-arm64-v10.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.1.5-10/Fantas-ACA-2.1.0-arm64-v10.apk)
+  - SHA-256：`0932EA287A636DB35F9B4B7DAE056B97EE3F2EB792F80EA0B94B6F2D3F103064`
 - 签名 SHA-1：`cc536f3e22f2ae1baea1d605b3b30d45a58ed80f`
 
 ## 功能
 
-- 十种文档格式：PDF / Word（DOC、DOCX）/ PowerPoint（PPT、PPTX）/ EPUB / CAJ / TXT / Markdown / HTML，全部支持手写笔。
-- 手写：钢笔、荧光笔、橡皮；真压感、笔锋、直线与曲线、按压橡皮、整笔与像素擦除、撤销、参数记忆；垃圾桶删除前可弹出悬浮窗确认，清空为可跨轮次撤销的软删除。
-- 阅读：WPS 式字符级选区、逐行长方形高亮、AI 追问、笔记（支持手动添加文本与图片，按手动 / 问答 / 高亮分组展示）、正文笔记角标（笔 / 文 / 问）与 PDF 灰色荧光标注、阅读日历。
-- 系统：全屏沉浸（左上角胶囊显示阅读百分比 + AI 问答 + 退出全屏；正文单击切换上下工具栏，与全屏按钮独立）、主题与纸色设置、深色模式文档反色、文档快捷导出（仅本体文件 + 系统分享 + 剪贴板提示词）、全量备份恢复、插件系统；书架封面手机竖屏 3 列 / 平板竖屏 4 列 / 平板横屏 6 列，手机锁定竖屏。
+- 双版本：手机版锁定竖屏，主打微信读书式固定分页精读——PDF 文本层重排（可切换原版）、仿真翻页与左右滑动、3.2 秒阅读自动全屏、PDF 重排缓存、长按选字抬手后显示工具栏、同章节连续跟手滑动；平板版保留完整手写笔批注与自由旋转。
+- 阅读与批注：支持 PDF / Word / PowerPoint / EPUB / CAJ / TXT / Markdown / HTML；平板版提供钢笔、荧光笔、橡皮、压感与整笔/像素擦除、撤销、手写工具栏（全尺寸滑杆 + 细/中/粗预设）；两版均支持字符级选区、高亮、AI 追问、笔记与阅读日历。
+- 书库与系统：书架封面按设备与方向自适应；居中双层悬浮导航与弹簧弹窗；主题、纸色、深色反色与字体设置；全量备份导出/恢复；文档快捷导出；GPU 双指缩放预览；API 密钥持久化。
 
 ## 安装
 
-Android 8.0（API 26）及以上，arm64-v8a / armeabi-v7a。包名 `com.moonbeam.reader.ink`，可与 MoonBeam 官方版共存，也可直接覆盖本项目的旧版。
+Android 8.0（API 26）及以上，arm64-v8a / armeabi-v7a。手机版与平板版包名不同、独立沙箱，可同时安装。平板版与 1.10.7 及更早 `com.fantas.aca` 版本同包名同签名，可直接覆盖安装；手机版为独立新包，旧版书库与设置可通过应用内全量备份导出后再导入。
 
 ## 文档
 
