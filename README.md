@@ -5,19 +5,19 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：手机版 2.1.5（versionCode 20105，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）；平板版 2.1.6（versionCode 20106，包名 `com.fantas.aca`，标签 `Fantas ACA`）。
-- 交付产物：手机版 `Fantas-ACA-Phone-2.1.5-arm64-v10.apk`、平板版 `Fantas-ACA-2.1.6-arm64-v11.apk`，SHA-256 见下方与 `07_Releases/SHA256SUMS.txt`。
+- 当前版本：手机版 2.1.5（versionCode 20105，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）；平板版 2.1.7（versionCode 20107，包名 `com.fantas.aca`，标签 `Fantas ACA`）。
+- 交付产物：手机版 `Fantas-ACA-Phone-2.1.5-arm64-v10.apk`、平板版 `Fantas-ACA-2.1.7-arm64-v12.apk`，SHA-256 见下方与 `07_Releases/SHA256SUMS.txt`。
 - 构建：`node scripts/build-android.mjs --target=phone`（手机版）或 `--target=tablet`（平板版）；也可用 `npx vite build --config vite.phone.config.ts` / `vite.mobile.config.ts` 后再交给 Gradle。
-- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（81 项）；`apksigner verify --verbose`。
-- 未验证项：真实压感笔书写与笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复、部分机型系统栏与手势返回细节尚未真机复测；手机版 2.1.5 与平板版 2.1.0 已完成 Android 模拟器检查，平板版 2.1.6 尚未真机复测，不得写成真机已验证。
+- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（83 项）；`apksigner verify --verbose`。
+- 未验证项：真实压感笔书写与笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复、部分机型系统栏与手势返回细节尚未真机复测；手机版 2.1.5 与平板版 2.1.0 已完成 Android 模拟器检查，平板版 2.1.7 尚未真机复测，不得写成真机已验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：2.1.6（平板版，build 11，Tag `v2.1.6-11`）
-- 平板版 2.1.6（`com.fantas.aca`，versionCode 20106）：[Fantas-ACA-2.1.6-arm64-v11.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.1.6-11/Fantas-ACA-2.1.6-arm64-v11.apk)
-  - SHA-256：`8FD4E48ED447E7BA82B98ADE5DB087EF00BC8CED9DE405B470492E3C63DCB406`
+- 当前版本：2.1.7（平板版，build 12，Tag `v2.1.7-12`）
+- 平板版 2.1.7（`com.fantas.aca`，versionCode 20107）：[Fantas-ACA-2.1.7-arm64-v12.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.1.7-12/Fantas-ACA-2.1.7-arm64-v12.apk)
+  - SHA-256：`FDA1DF43BA852AAFFD19DAAE1BDE70FE348B94EED1B177CFE5AF2ED6324C702B`
 - 手机版 2.1.5（`com.fantas.aca.phone`，versionCode 20105，仍可下载）：[Fantas-ACA-Phone-2.1.5-arm64-v10.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.1.5-10/Fantas-ACA-Phone-2.1.5-arm64-v10.apk)
   - SHA-256：`96711CB233C4322331DAD82CAB93C3C4737B8211728F983F3ADA93AE70B5371F`
 - 平板版历史 2.1.0（`com.fantas.aca`，versionCode 20100）：[Fantas-ACA-2.1.0-arm64-v10.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.1.5-10/Fantas-ACA-2.1.0-arm64-v10.apk)
@@ -25,6 +25,7 @@
 
 ## 功能
 
+- 全格式翻页与 Word 封面（平板版 2.1.7）：所有文档格式默认连续滚动，文档内「外观」统一提供「连续滚动 / 左右翻页」；Word（DOCX / DOC）书架自动识别并加载封面（内嵌缩略图、正文竖版首图或标题排版封面）。
 - 联网检索（平板版 2.1.6）：仅以问题关键句检索，多引擎主备链，按指代关系智能并入选中文段；默认关闭深度思考，检索失败时向模型注入说明，避免误称无联网工具。
 - 双版本：手机版锁定竖屏，主打微信读书式固定分页精读——PDF 文本层重排（可切换原版）、仿真翻页与左右滑动、3.2 秒阅读自动全屏、PDF 重排缓存、长按选字抬手后显示工具栏、同章节连续跟手滑动；平板版保留完整手写笔批注与自由旋转。
 - 阅读与批注：支持 PDF / Word / PowerPoint / EPUB / CAJ / TXT / Markdown / HTML；平板版提供钢笔、荧光笔、橡皮、压感与整笔/像素擦除、撤销、手写工具栏（全尺寸滑杆 + 细/中/粗预设）；两版均支持字符级选区、高亮、AI 追问、笔记与阅读日历。
