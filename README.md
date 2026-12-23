@@ -5,20 +5,24 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：平板版 2.2.0（versionCode 20200、build 16，包名 `com.fantas.aca`，标签 `Fantas ACA`）；手机版 2.2.0（versionCode 20200、build 12，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）。
-- 交付产物：平板版 `Fantas-ACA-2.2.0-arm64-v16.apk`、手机版 `Fantas-ACA-Phone-2.2.0-arm64-v12.apk`，SHA-256 见下方。
+- 当前版本：平板版 2.2.1（versionCode 20201、build 17，包名 `com.fantas.aca`，标签 `Fantas ACA`）；手机版 2.2.1（versionCode 20201、build 13，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）。
+- 交付产物：平板版 `Fantas-ACA-2.2.1-arm64-v17.apk`、手机版 `Fantas-ACA-Phone-2.2.1-arm64-v13.apk`，SHA-256 见下方。
 - 构建：`node scripts/build-android.mjs --target=phone`（手机版）或 `--target=tablet`（平板版）；也可用 `npx vite build --config vite.phone.config.ts` / `vite.mobile.config.ts` 后再交给 Gradle。
-- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（84 项，81 通过，3 条为既有历史失败）；`apksigner verify --verbose`。
-- 未验证项：平板 / 手机 2.2.0 的 Word（DOCX / DOC）封面未在真机端到端目视验收，圆形扩散在低端真机的流畅度未测，PDF 位图反色在彩色扫描件上的观感未复核；真实压感笔书写与笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复、部分机型系统栏与手势返回细节仍未真机复测，不得写成真机已验证。
+- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（85 项，82 通过，3 条为既有历史失败）；`apksigner verify --verbose`。
+- 未验证项：平板 / 手机 2.2.1 的「网页小窗 / 思维导图」按文档记忆只在手机版做了端到端复测（含 `force-stop` 重启后仍自动填好），平板版仅确认入口与空面板；「选择本地 HTML」在手机窄屏上的取文件流程、手机覆盖升级后旧全局地址不迁移，均未真机目视验收；2.2.0 遗留的 Word（DOCX / DOC）封面真机目视、圆形扩散低端流畅度、PDF 彩色扫描件反色观感仍未复核；真实压感笔书写与笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复、部分机型系统栏与手势返回细节仍未真机复测，不得写成真机已验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：2.2.0（平板版 build 16 / 手机版 build 12，Tag `v2.2.0-16`）
-- 平板版 2.2.0（`com.fantas.aca`，versionCode 20200）：[Fantas-ACA-2.2.0-arm64-v16.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.0-16/Fantas-ACA-2.2.0-arm64-v16.apk)
+- 当前版本：2.2.1（平板版 build 17 / 手机版 build 13，Tag `v2.2.1-17`）
+- 平板版 2.2.1（`com.fantas.aca`，versionCode 20201）：[Fantas-ACA-2.2.1-arm64-v17.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.1-17/Fantas-ACA-2.2.1-arm64-v17.apk)
+  - SHA-256：`65AFEF81118E64F4151BFE2BF8000E5BD7930373A1E38980B8262D8B5E9AB39A`
+- 手机版 2.2.1（`com.fantas.aca.phone`，versionCode 20201）：[Fantas-ACA-Phone-2.2.1-arm64-v13.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.1-17/Fantas-ACA-Phone-2.2.1-arm64-v13.apk)
+  - SHA-256：`9E5C5377FD9AFA30B78244AEDB7EFDB683067B320F6E1E1335A3E7FEF1852201`
+- 平板版上一版 2.2.0（`com.fantas.aca`，versionCode 20200）：[Fantas-ACA-2.2.0-arm64-v16.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.0-16/Fantas-ACA-2.2.0-arm64-v16.apk)
   - SHA-256：`06A13B14540D69F45B0002AF609F0A577AC6C54874EA45F543698881E30D37EB`
-- 手机版 2.2.0（`com.fantas.aca.phone`，versionCode 20200）：[Fantas-ACA-Phone-2.2.0-arm64-v12.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.0-16/Fantas-ACA-Phone-2.2.0-arm64-v12.apk)
+- 手机版上一版 2.2.0（`com.fantas.aca.phone`，versionCode 20200）：[Fantas-ACA-Phone-2.2.0-arm64-v12.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.0-16/Fantas-ACA-Phone-2.2.0-arm64-v12.apk)
   - SHA-256：`0D8F0D62F3A62C1556151FF463A2A4249D4BA9557262782226C3BDC5100EA7D9`
 - 平板版历史 2.1.9（`com.fantas.aca`，versionCode 20111）：[Fantas-ACA-2.1.9-arm64-v14.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.1.9-14/Fantas-ACA-2.1.9-arm64-v14.apk)
   - SHA-256：`FA57FDEEDB9852F8838D0E51B8976D364F331915C48F042438445E031D9E8517`
@@ -34,10 +38,11 @@
 
 ## 功能
 
+- 思维导图入口两版齐备且按文档记忆（2.2.1）：手机版阅读页底部胶囊新增与平板一致的地球按钮，点开即「网页小窗」面板；地址按每篇文档独立记住（`fantas:webfloat:url:<文档 id>`），填过的文档下次自动填好、没填过的为空，切换文档不串用，旧的全应用单条地址不再读写。
 - 暗色模式全量反色（平板 + 手机 2.2.0）：深色开关一次性覆盖工具栏背景、图标、手写笔盒芯片与滑杆、侧边抽屉、PDF 页面与全部文档封面（含用户自选照片封面）；PDF 位图按亮度翻转、色相回正反色，手写笔迹层不参与反色。深浅色切换以最后点击位置为圆心做圆形扩散（520ms），系统「减少动态效果」或低版本 WebView 自动退化为瞬时切换。
 - 封面持久缓存（平板 + 手机 2.2.0）：Word / PDF 封面生成后写入本地书库，进入书架直接复用、不再重复渲染；删除文档或卸载应用时才清除。
-- 网页小窗自适应缩放（平板版 2.1.9）：小窗顶部缩放条（− / 滑块 / + / 百分比 / 适应窗口宽度，30%–200%），通过重写 viewport 让页面按窗口宽度重新排版，文字与节点随缩放重排并始终铺满小窗；最小化按钮为白色大圆角卡片与绿色思维导图图标。
-- 网页小窗（平板版 2.1.8）：文档阅读页工具栏提供「网页小窗」，可输入在线网址或选择本地单文件 HTML 思维导图，以应用内悬浮 WebView 显示；支持拖动、调整大小、最小化为悬浮球再恢复，返回键优先网页后退 / 收起，退出文档自动关闭。
+- 网页小窗自适应缩放（平板版 2.1.9，手机版 2.1.9 起同步）：小窗顶部缩放条（− / 滑块 / + / 百分比 / 适应窗口宽度，30%–200%），通过重写 viewport 让页面按窗口宽度重新排版，文字与节点随缩放重排并始终铺满小窗；最小化按钮为白色大圆角卡片与绿色思维导图图标。
+- 网页小窗（2.1.8 平板入口，2.2.1 手机入口）：文档阅读页工具栏提供「网页小窗」，可输入在线网址或选择本地单文件 HTML 思维导图，以应用内悬浮 WebView 显示；支持拖动、调整大小、最小化为悬浮球再恢复，返回键优先网页后退 / 收起，退出文档自动关闭。
 - 全格式翻页与 Word 封面（平板版 2.1.7）：所有文档格式默认连续滚动，文档内「外观」统一提供「连续滚动 / 左右翻页」；Word（DOCX / DOC）书架自动识别并加载封面（内嵌缩略图、正文竖版首图或标题排版封面）。
 - 联网检索（平板版 2.1.6）：仅以问题关键句检索，多引擎主备链，按指代关系智能并入选中文段；默认关闭深度思考，检索失败时向模型注入说明，避免误称无联网工具。
 - 双版本：手机版锁定竖屏，主打微信读书式固定分页精读——PDF 文本层重排（可切换原版）、仿真翻页与左右滑动、3.2 秒阅读自动全屏、PDF 重排缓存、长按选字抬手后显示工具栏、同章节连续跟手滑动；平板版保留完整手写笔批注与自由旋转。
@@ -46,7 +51,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。两版 2.2.0（build 16 / build 12）与各自历史包同包名同签名，可直接覆盖安装（含 2.1.9 → 2.2.0、手机版 2.1.5 → 2.2.0），书库、笔记、手写与已生成的封面缓存均保留。
+Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。两版 2.2.1（build 17 / build 13）与各自历史包同包名同签名，可直接覆盖安装（含 2.2.0 → 2.2.1、2.1.9 → 2.2.1、手机版 2.1.5 → 2.2.1），书库、笔记、手写与已生成的封面缓存均保留；升级后首次打开「网页小窗」面板为空（旧全局地址不迁移），填一次即按该文档记住。
 
 ## 文档
 
