@@ -5,24 +5,28 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：平板版 2.2.2（versionCode 20202、build 18，包名 `com.fantas.aca`，标签 `Fantas ACA`）；手机版 2.2.2（versionCode 20202、build 14，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）。
-- 交付产物：平板版 `Fantas-ACA-2.2.2-arm64-v18.apk`、手机版 `Fantas-ACA-Phone-2.2.2-arm64-v14.apk`，SHA-256 见下方。
+- 当前版本：平板版 2.3.0（versionCode 20300、build 19，包名 `com.fantas.aca`，标签 `Fantas ACA`）；手机版 2.3.0（versionCode 20300、build 15，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）。
+- 交付产物：平板版 `Fantas-ACA-2.3.0-arm64-v19.apk`、手机版 `Fantas-ACA-Phone-2.3.0-arm64-v15.apk`，SHA-256 见下方。
 - 构建：`node scripts/build-android.mjs --target=phone`（手机版）或 `--target=tablet`（平板版）；也可用 `npx vite build --config vite.phone.config.ts` / `vite.mobile.config.ts` 后再交给 Gradle。
-- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（86 项，83 通过，3 条为既有历史失败）；`apksigner verify --verbose`。
-- 未验证项：2.2.2 手机模态小窗已端到端复测（居中、遮罩、点窗口外关闭、返回键关闭、无残留悬浮球），平板只做回归（可拖动小窗与最小化图标仍在）；手机横屏 / 折叠屏内屏的模态宽高、手机覆盖升级安装、2.2.1 遗留的「选择本地 HTML」窄屏取文件流程未目视验收；2.2.0 遗留的 Word（DOCX / DOC）封面真机目视、圆形扩散低端流畅度、PDF 彩色扫描件反色观感仍未复核；真实压感笔书写与笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复、部分机型系统栏与手势返回细节仍未真机复测，不得写成真机已验证。
+- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（93 项，90 通过，3 条为既有历史失败：58、81、83）；`apksigner verify --verbose`。
+- 未验证项：**2.3.0 未做真机端到端实测**——Word 书架封面（含旧空白缓存重生成）、Word 正文长按 / 拖动 / 手柄选字与悬浮工具栏六按钮及 AI 追问、Word 跨页连续手写与旧分块笔迹迁移、系统分享接收（微信 / QQ / 钉钉 / 文件管理器）、「从微信聊天记录导入」、导出为 PDF（多页 / 手写 / 笔记）均需在设备上逐项复核。2.2.2 及更早历史未验证项保持未验证（手机横屏 / 折叠屏内屏、覆盖升级安装、「选择本地 HTML」窄屏取文件、PDF 彩色扫描件反色观感、真实压感笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复等），不得写成真机已验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：2.2.2（平板版 build 18 / 手机版 build 14，Tag `v2.2.2-18`）
-- 平板版 2.2.2（`com.fantas.aca`，versionCode 20202）：[Fantas-ACA-2.2.2-arm64-v18.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.2-18/Fantas-ACA-2.2.2-arm64-v18.apk)
+- 当前版本：2.3.0（平板版 build 19 / 手机版 build 15，Tag `v2.3.0-19`）
+- 平板版 2.3.0（`com.fantas.aca`，versionCode 20300）：[Fantas-ACA-2.3.0-arm64-v19.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.0-19/Fantas-ACA-2.3.0-arm64-v19.apk)
+  - SHA-256：`838EB29A23C5EC7D1DDA09CABBCAD0596BBA7212036975DAAA9CA3B3F44CE3A7`
+- 手机版 2.3.0（`com.fantas.aca.phone`，versionCode 20300）：[Fantas-ACA-Phone-2.3.0-arm64-v15.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.0-19/Fantas-ACA-Phone-2.3.0-arm64-v15.apk)
+  - SHA-256：`5A03F46BD52EAFD805AE25417F3198442AF7D41903A39E70CE4B672287F82461`
+- 平板版上一版 2.2.2（`com.fantas.aca`，versionCode 20202）：[Fantas-ACA-2.2.2-arm64-v18.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.2-18/Fantas-ACA-2.2.2-arm64-v18.apk)
   - SHA-256：`0F0B24E5E6E38FC9D0DC4EDFFB4F25C445F863B2CFF9DCDE193FC2590FE13FF3`
-- 手机版 2.2.2（`com.fantas.aca.phone`，versionCode 20202）：[Fantas-ACA-Phone-2.2.2-arm64-v14.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.2-18/Fantas-ACA-Phone-2.2.2-arm64-v14.apk)
+- 手机版上一版 2.2.2（`com.fantas.aca.phone`，versionCode 20202）：[Fantas-ACA-Phone-2.2.2-arm64-v14.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.2-18/Fantas-ACA-Phone-2.2.2-arm64-v14.apk)
   - SHA-256：`0FF051105485EF93F3D0696997B6D96B3C29A341BDE16F22B135EAAD0EEDD9C5`
-- 平板版上一版 2.2.1（`com.fantas.aca`，versionCode 20201）：[Fantas-ACA-2.2.1-arm64-v17.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.1-17/Fantas-ACA-2.2.1-arm64-v17.apk)
+- 平板版历史 2.2.1（`com.fantas.aca`，versionCode 20201）：[Fantas-ACA-2.2.1-arm64-v17.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.1-17/Fantas-ACA-2.2.1-arm64-v17.apk)
   - SHA-256：`65AFEF81118E64F4151BFE2BF8000E5BD7930373A1E38980B8262D8B5E9AB39A`
-- 手机版上一版 2.2.1（`com.fantas.aca.phone`，versionCode 20201）：[Fantas-ACA-Phone-2.2.1-arm64-v13.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.1-17/Fantas-ACA-Phone-2.2.1-arm64-v13.apk)
+- 手机版历史 2.2.1（`com.fantas.aca.phone`，versionCode 20201）：[Fantas-ACA-Phone-2.2.1-arm64-v13.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.1-17/Fantas-ACA-Phone-2.2.1-arm64-v13.apk)
   - SHA-256：`9E5C5377FD9AFA30B78244AEDB7EFDB683067B320F6E1E1335A3E7FEF1852201`
 - 平板版历史 2.2.0（`com.fantas.aca`，versionCode 20200）：[Fantas-ACA-2.2.0-arm64-v16.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.0-16/Fantas-ACA-2.2.0-arm64-v16.apk)
   - SHA-256：`06A13B14540D69F45B0002AF609F0A577AC6C54874EA45F543698881E30D37EB`
@@ -42,6 +46,9 @@
 
 ## 功能
 
+- Word 阅读三项修复（2.3.0）：①书架自动封面先取正文首张竖图、再取 DOCX 内嵌缩略图、最后用标题 + 摘要排版封面，空白 / 纯色图直接跳过，已缓存的旧空白 Word 封面自动重新生成；②Word 等流式文档改用与 PDF 相同的字符级自绘选区（长按 320ms 或鼠标拖动超 10px 起选、逐字扩展、两端手柄拖拽、黄色逐行长框），抬手后再显示悬浮工具栏，翻译 / 解释 / 高亮 / 复制 / 记笔记 / 追问均可点击，原生选区与长按菜单已禁用，手写笔停顿 0.5 秒选字保留；③流式文档取消 1024px 分块，整篇共用单一连续逻辑画布（按视口附近窗口分配像素），跨页 / 跨块连续书写不再被截断，旧分块笔迹自动迁移。
+- 导出为 PDF 与阅读体验（2.2.3）：卡片菜单「导出为 PDF」把笔记页 + 每页正文与手写逐页合成单个 PDF 存入系统下载目录；手写工具栏显示实时阅读进度百分比；手写态下打开 AI 问答不再退出手写模式，问答以悬浮卡片盖在手写层上；问答 / 笔记面板铺满屏宽；长按分组名称原地弹出排序浮层（按首字母 / 自定义排序），自定义排序可拖动卡片。
+- 系统分享接收与微信导入（2.2.5）：任意应用通过系统分享（单文件 / 多文件合并转发）或「用其他应用打开」发送支持的文档都会导入书架并自动打开，冷启动亦可接续；加号导入菜单新增「从微信聊天记录导入」入口与三步引导面板，面板内可「打开微信」，本应用不读取微信数据库或聊天内容。
 - 手机版网页小窗改为居中模态（2.2.2）：点工具栏地球图标 → 确认地址 → 窗口在屏幕中央弹出，整屏半透明遮罩，点窗口以外或返回键即关闭；不再出现边缘悬浮小图标，工具栏也无「—」最小化按钮，内部布局（标题栏 + 网页缩放条 + 网页区）与平板同构。平板版保持可拖动 / 可缩放 / 可最小化的原小窗。
 - 思维导图入口两版齐备且按文档记忆（2.2.1）：手机版阅读页底部胶囊新增与平板一致的地球按钮，点开即「网页小窗」面板；地址按每篇文档独立记住（`fantas:webfloat:url:<文档 id>`），填过的文档下次自动填好、没填过的为空，切换文档不串用，旧的全应用单条地址不再读写。
 - 暗色模式全量反色（平板 + 手机 2.2.0）：深色开关一次性覆盖工具栏背景、图标、手写笔盒芯片与滑杆、侧边抽屉、PDF 页面与全部文档封面（含用户自选照片封面）；PDF 位图按亮度翻转、色相回正反色，手写笔迹层不参与反色。深浅色切换以最后点击位置为圆心做圆形扩散（520ms），系统「减少动态效果」或低版本 WebView 自动退化为瞬时切换。
@@ -56,7 +63,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。两版 2.2.2（build 18 / build 14）与各自历史包同包名同签名，可直接覆盖安装（含 2.2.1 → 2.2.2、2.2.0 → 2.2.2、2.1.9 → 2.2.2），书库、笔记、手写、封面缓存与已填的思维导图地址均保留；手机上此前最小化留下的悬浮球升级后不再出现。
+Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。两版 2.3.0（build 19 / build 15）与各自历史包同包名同签名，可直接覆盖安装（含 2.2.2 → 2.3.0 及更早版本），书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存与已填的思维导图地址均保留。2.2.5 起可接收系统分享的文档；不新增权限，数据库结构未变。
 
 ## 文档
 
