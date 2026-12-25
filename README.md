@@ -5,20 +5,22 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：平板版 2.3.0（versionCode 20300、build 19，包名 `com.fantas.aca`，标签 `Fantas ACA`）；手机版 2.3.0（versionCode 20300、build 15，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）。
-- 交付产物：平板版 `Fantas-ACA-2.3.0-arm64-v19.apk`、手机版 `Fantas-ACA-Phone-2.3.0-arm64-v15.apk`，SHA-256 见下方。
+- 当前版本：手机版 2.3.1（versionCode 20301、build 16，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）；平板正式版 2.3.0（versionCode 20300、build 19，包名 `com.fantas.aca`，标签 `Fantas ACA`，本次未重新发布）。平板 Xournal 手写内核以共存版 3.1.0（`com.fantas.aca.xournal`，versionCode 30100）单独本地迭代，可与正式版同时安装。
+- 交付产物：本次 `Fantas-ACA-Phone-2.3.1-arm64-v16.apk`（手机版 2.3.1）；平板正式版仍为 `Fantas-ACA-2.3.0-arm64-v19.apk`；SHA-256 见下方。
 - 构建：`node scripts/build-android.mjs --target=phone`（手机版）或 `--target=tablet`（平板版）；也可用 `npx vite build --config vite.phone.config.ts` / `vite.mobile.config.ts` 后再交给 Gradle。
-- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（93 项，90 通过，3 条为既有历史失败：58、81、83）；`apksigner verify --verbose`。
-- 未验证项：**2.3.0 未做真机端到端实测**——Word 书架封面（含旧空白缓存重生成）、Word 正文长按 / 拖动 / 手柄选字与悬浮工具栏六按钮及 AI 追问、Word 跨页连续手写与旧分块笔迹迁移、系统分享接收（微信 / QQ / 钉钉 / 文件管理器）、「从微信聊天记录导入」、导出为 PDF（多页 / 手写 / 笔记）均需在设备上逐项复核。2.2.2 及更早历史未验证项保持未验证（手机横屏 / 折叠屏内屏、覆盖升级安装、「选择本地 HTML」窄屏取文件、PDF 彩色扫描件反色观感、真实压感笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复等），不得写成真机已验证。
+- 质量门：`npm run typecheck`；`node tests/smoke.mjs`（95 项，92 通过，3 条为既有历史失败：58、81、83）；`apksigner verify --verbose`。
+- 未验证项：**2.3.1 手机版未做真机端到端实测**——微信检测与「打开微信」拉起（不同微信版本 / 手机与平板）、PDF 跨页同一笔（写到页底延续下一页、跨页撤销）、放大后笔迹清晰度、手写态全屏连续与中间区域可写、流式文档旧分块笔迹迁移、导出 PDF 均需在设备上逐项复核。**2.3.0 未做真机端到端实测**——Word 书架封面（含旧空白缓存重生成）、Word 正文长按 / 拖动 / 手柄选字与悬浮工具栏六按钮及 AI 追问、Word 跨页连续手写与旧分块笔迹迁移、系统分享接收（微信 / QQ / 钉钉 / 文件管理器）、「从微信聊天记录导入」、导出为 PDF（多页 / 手写 / 笔记）均需在设备上逐项复核。2.2.2 及更早历史未验证项保持未验证（手机横屏 / 折叠屏内屏、覆盖升级安装、「选择本地 HTML」窄屏取文件、PDF 彩色扫描件反色观感、真实压感笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复等），不得写成真机已验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：2.3.0（平板版 build 19 / 手机版 build 15，Tag `v2.3.0-19`）
-- 平板版 2.3.0（`com.fantas.aca`，versionCode 20300）：[Fantas-ACA-2.3.0-arm64-v19.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.0-19/Fantas-ACA-2.3.0-arm64-v19.apk)
+- 当前版本：手机版 2.3.1（build 16，Tag `v2.3.1-20`）；平板正式版保持 2.3.0（build 19，Tag `v2.3.0-19`）
+- 手机版 2.3.1（`com.fantas.aca.phone`，versionCode 20301）：[Fantas-ACA-Phone-2.3.1-arm64-v16.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.1-20/Fantas-ACA-Phone-2.3.1-arm64-v16.apk)
+  - SHA-256：`E42F28D9F45A8014681E0B78C53043748BF85BBAAD42DEECFD5DF33A16E5D760`
+- 平板正式版 2.3.0（`com.fantas.aca`，versionCode 20300）：[Fantas-ACA-2.3.0-arm64-v19.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.0-19/Fantas-ACA-2.3.0-arm64-v19.apk)
   - SHA-256：`838EB29A23C5EC7D1DDA09CABBCAD0596BBA7212036975DAAA9CA3B3F44CE3A7`
-- 手机版 2.3.0（`com.fantas.aca.phone`，versionCode 20300）：[Fantas-ACA-Phone-2.3.0-arm64-v15.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.0-19/Fantas-ACA-Phone-2.3.0-arm64-v15.apk)
+- 手机版上一版 2.3.0（`com.fantas.aca.phone`，versionCode 20300）：[Fantas-ACA-Phone-2.3.0-arm64-v15.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.0-19/Fantas-ACA-Phone-2.3.0-arm64-v15.apk)
   - SHA-256：`5A03F46BD52EAFD805AE25417F3198442AF7D41903A39E70CE4B672287F82461`
 - 平板版上一版 2.2.2（`com.fantas.aca`，versionCode 20202）：[Fantas-ACA-2.2.2-arm64-v18.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.2.2-18/Fantas-ACA-2.2.2-arm64-v18.apk)
   - SHA-256：`0F0B24E5E6E38FC9D0DC4EDFFB4F25C445F863B2CFF9DCDE193FC2590FE13FF3`
@@ -46,6 +48,7 @@
 
 ## 功能
 
+- 微信拉起修复与 Xournal++ 手写内核（2.3.1 手机版）：① `AndroidManifest.xml` 增加 `<queries>` 声明 `com.tencent.mm`（Android 11+ 包可见性，无需「应用列表」/ `QUERY_ALL_PACKAGES` 权限），`app:open-wechat` 依次尝试启动入口、桌面入口查询与显式 `com.tencent.mm.ui.LauncherUI`，解决点「打开微信」误报未安装；② 手写层改为 SVG 矢量路径并按缩放重栅格化，移除固定位图像素预算（放大不糊）；③ 手写态 PDF 页间零间距 / 舞台零内边距 / 页壳去边框圆角阴影，流式文档手写窗口强制覆盖可视区（全屏连续）；④ PDF 跨页同一笔连续书写：越过页界的笔进入文档级会话，在多个已挂载页实时续画，抬笔按页切段保存、撤销整笔连同其它页段移除。
 - Word 阅读三项修复（2.3.0）：①书架自动封面先取正文首张竖图、再取 DOCX 内嵌缩略图、最后用标题 + 摘要排版封面，空白 / 纯色图直接跳过，已缓存的旧空白 Word 封面自动重新生成；②Word 等流式文档改用与 PDF 相同的字符级自绘选区（长按 320ms 或鼠标拖动超 10px 起选、逐字扩展、两端手柄拖拽、黄色逐行长框），抬手后再显示悬浮工具栏，翻译 / 解释 / 高亮 / 复制 / 记笔记 / 追问均可点击，原生选区与长按菜单已禁用，手写笔停顿 0.5 秒选字保留；③流式文档取消 1024px 分块，整篇共用单一连续逻辑画布（按视口附近窗口分配像素），跨页 / 跨块连续书写不再被截断，旧分块笔迹自动迁移。
 - 导出为 PDF 与阅读体验（2.2.3）：卡片菜单「导出为 PDF」把笔记页 + 每页正文与手写逐页合成单个 PDF 存入系统下载目录；手写工具栏显示实时阅读进度百分比；手写态下打开 AI 问答不再退出手写模式，问答以悬浮卡片盖在手写层上；问答 / 笔记面板铺满屏宽；长按分组名称原地弹出排序浮层（按首字母 / 自定义排序），自定义排序可拖动卡片。
 - 系统分享接收与微信导入（2.2.5）：任意应用通过系统分享（单文件 / 多文件合并转发）或「用其他应用打开」发送支持的文档都会导入书架并自动打开，冷启动亦可接续；加号导入菜单新增「从微信聊天记录导入」入口与三步引导面板，面板内可「打开微信」，本应用不读取微信数据库或聊天内容。
@@ -63,7 +66,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。两版 2.3.0（build 19 / build 15）与各自历史包同包名同签名，可直接覆盖安装（含 2.2.2 → 2.3.0 及更早版本），书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存与已填的思维导图地址均保留。2.2.5 起可接收系统分享的文档；不新增权限，数据库结构未变。
+Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。手机版 2.3.1（build 16）与 2.3.0 及全部历史手机版同包名同签名，可直接覆盖安装；平板正式版 2.3.0（build 19）未重新发布。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存与已填的思维导图地址。2.2.5 起可接收系统分享的文档；2.3.1 仅新增 `<queries>` 包可见性声明，不新增系统权限，数据库结构未变。平板 Xournal 共存版（3.1.0）独立沙箱，需通过全量备份导出/恢复迁移旧数据。
 
 ## 文档
 
