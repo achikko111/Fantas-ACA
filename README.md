@@ -5,8 +5,8 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：平板正式版 Fantas ACAx 3.1.3（versionCode 30103、build 21，包名 `com.fantas.aca`，标签 `Fantas ACAx`）；手机版 2.3.2（versionCode 20302、build 17，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）。
-- 交付产物：`Fantas-ACA-3.1.3-arm64-v21.apk`（平板正式版 Fantas ACAx 3.1.3）与 `Fantas-ACA-Phone-2.3.2-arm64-v17.apk`（手机版 2.3.2）；SHA-256 见下方。
+- 当前版本：平板正式版 Fantas ACAx 3.1.3（versionCode 30103、build 21，包名 `com.fantas.aca`，标签 `Fantas ACAx`），同版本位置附**平板端测试版本** 3.1.3（`com.fantas.aca.xournal`，标签「Fantas ACA Xournal 共存版」，本地试验端 / 共存端）；手机版 2.3.2（versionCode 20302、build 17，包名 `com.fantas.aca.phone`，标签 `Fantas ACA 手机版`）。
+- 交付产物：`Fantas-ACA-3.1.3-arm64-v21.apk`（平板正式版 Fantas ACAx 3.1.3）、`Fantas-ACA-3.1.3-tablet-test-arm64-v21.apk`（平板端测试版本 3.1.3）与 `Fantas-ACA-Phone-2.3.2-arm64-v17.apk`（手机版 2.3.2）；SHA-256 见下方。
 - 构建：`node scripts/build-android.mjs --target=stable`（平板正式版：与共存版共用 Xournal 矢量手写内核与 `vite.mobile.config.ts`，以 `FANTAS_MOBILE_FLAVOR=stable` 输出 `src/stable/assets/www`，再跑 Gradle `:app:assembleStableRelease`）、`--target=tablet`（本地共存版平板，同源前端输出到 `src/tablet/assets/www`）或 `--target=phone`（手机版：自 2.3.2 起前端冻结为 2.3.0 手机版 APK 原样提取的 309 个文件，不跑 vite，只跑 Gradle 重打原生壳）。`vite.phone.config.ts` 的 `outDir` 指向手机版资产目录，**不可对 phone 运行 vite**（会覆盖冻结资产并带入现行 Xournal 内核源码）。
 - 质量门：`npm run typecheck`；`node tests/smoke.mjs`（96 项，93 通过，3 条为既有历史失败：58、81、83）；`apksigner verify --verbose`。
 - 未验证项：**Fantas ACAx 3.1.3、2.3.2 手机版、2.3.1 平板正式版（以及历史 2.3.1 手机版）均未做真机端到端实测**——3.1.3 平板端的 Xournal 矢量笔迹缩放清晰度、页间书写与同一笔跨页连续、像素 / 整笔橡皮跨页擦除与跨页撤销、实时跟手延迟、从 2.3.1 覆盖安装后的数据保留需在设备上逐项复核；2.3.2 手机版与 2.3.1 平板正式版的微信检测与「打开微信」拉起（不同微信版本 / 机型）、系统分享接收微信文件需在设备上逐项复核。**2.3.0 未做真机端到端实测**——Word 书架封面（含旧空白缓存重生成）、Word 正文长按 / 拖动 / 手柄选字与悬浮工具栏六按钮及 AI 追问、Word 跨页连续手写与旧分块笔迹迁移、系统分享接收（微信 / QQ / 钉钉 / 文件管理器）、「从微信聊天记录导入」、导出为 PDF（多页 / 手写 / 笔记）均需在设备上逐项复核。2.2.2 及更早历史未验证项保持未验证（手机横屏 / 折叠屏内屏、覆盖升级安装、「选择本地 HTML」窄屏取文件、PDF 彩色扫描件反色观感、真实压感笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复等），不得写成真机已验证。
@@ -15,9 +15,11 @@
 
 ## 下载
 
-- 当前版本：平板正式版 Fantas ACAx 3.1.3（build 21，Tag `v3.1.3-23`）；手机版 2.3.2（build 17，Tag `v2.3.2-22`）
+- 当前版本：平板正式版 Fantas ACAx 3.1.3（build 21，Tag `v3.1.3-23`）与同版本的**平板端测试版本**（Tag `v3.1.3-23`）；手机版 2.3.2（build 17，Tag `v2.3.2-22`）
 - 平板正式版 Fantas ACAx 3.1.3（`com.fantas.aca`，versionCode 30103）：[Fantas-ACA-3.1.3-arm64-v21.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.3-23/Fantas-ACA-3.1.3-arm64-v21.apk)
   - SHA-256：`B00E2BF5C31423269A87A2CAB58D43198D8BA51B73A0134F5DBD9E24989D8060`
+- 平板端测试版本 3.1.3（本地试验端 / 共存端，`com.fantas.aca.xournal`，标签「Fantas ACA Xournal 共存版」，versionCode 30103；独立数据沙箱，可与正式版、手机版同时安装，数据不互通）：[Fantas-ACA-3.1.3-tablet-test-arm64-v21.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.3-23/Fantas-ACA-3.1.3-tablet-test-arm64-v21.apk)
+  - SHA-256：`C71548B9CA3D6E2226917969EB7EE78F17A66B336B312DE3699CEBA23D131DF9`
 - 手机版 2.3.2（`com.fantas.aca.phone`，versionCode 20302）：[Fantas-ACA-Phone-2.3.2-arm64-v17.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.2-22/Fantas-ACA-Phone-2.3.2-arm64-v17.apk)
   - SHA-256：`93DFF45C17FE146B3BA31F0BA6863355B7DE7C986FDB8846D1CF6DE4C99137F9`
 - 平板正式版上一版 2.3.1（`com.fantas.aca`，versionCode 20301）：[Fantas-ACA-2.3.1-arm64-v20.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.1-21/Fantas-ACA-2.3.1-arm64-v20.apk)
@@ -73,7 +75,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。平板正式版 Fantas ACAx 3.1.3（build 21）与 2.3.1 及全部历史平板版同包名同签名，可直接覆盖安装；手机版 2.3.2（build 17）与 2.3.0 及全部历史手机版同包名同签名，可直接覆盖安装。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存与已填的思维导图地址。2.2.5 起可接收系统分享的文档；3.1.3 沿用既有 `<queries>` 包可见性声明，2.3.2 手机版把前端冻结为 2.3.0 手机版资产并保留同一原生修复，均不新增系统权限，数据库结构未变。
+Android 8.0（API 26）及以上，使用系统 Android System WebView。手机版与平板版包名不同、独立沙箱，可同时安装。平板正式版 Fantas ACAx 3.1.3（build 21）与 2.3.1 及全部历史平板版同包名同签名，可直接覆盖安装；平板端测试版本 3.1.3（`com.fantas.aca.xournal`，versionCode 30103）为独立包名与独立数据沙箱，与正式版、手机版可同时安装且数据不互通，不参与正式版覆盖升级；手机版 2.3.2（build 17）与 2.3.0 及全部历史手机版同包名同签名，可直接覆盖安装。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存与已填的思维导图地址。2.2.5 起可接收系统分享的文档；3.1.3 沿用既有 `<queries>` 包可见性声明，2.3.2 手机版把前端冻结为 2.3.0 手机版资产并保留同一原生修复，均不新增系统权限，数据库结构未变。
 
 ## 文档
 
