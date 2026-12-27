@@ -5,17 +5,19 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：平板端 **Fantas ACAx** 3.1.18（versionCode 30118、build 28，包名 `com.fantas.aca`，应用标签 `Fantas ACAx`；共存版能力已并入 Fantas ACAx，平板端只保留这一个版本）；手机端 **Fantas ACAc** 2.3.10（versionCode 20310、build 25，包名 `com.fantas.aca.phone`，应用标签 `Fantas ACAc`）。
-- 交付产物：`Fantas-ACA-3.1.18-arm64-v28.apk`（Fantas ACAx 平板端 3.1.18，9,011,221 字节）与 `Fantas-ACA-Phone-2.3.10-arm64-v25.apk`（Fantas ACAc 手机端 2.3.10，12,187,217 字节）；SHA-256 见下方。原共存 / 测试版安装包不再公开提供。
+- 当前版本：平板端 **Fantas ACAx** 3.1.18（versionCode 30118、build 28，包名 `com.fantas.aca`，应用标签 `Fantas ACAx`；共存版能力已并入 Fantas ACAx，平板端只保留这一个版本）；手机端 **Fantas ACAc** 2.3.11（versionCode 20311、build 26，包名 `com.fantas.aca.phone`，应用标签 `Fantas ACAc`）。
+- 交付产物：`Fantas-ACA-3.1.18-arm64-v28.apk`（Fantas ACAx 平板端 3.1.18，9,011,221 字节）与 `Fantas-ACA-Phone-2.3.11-arm64-v26.apk`（Fantas ACAc 手机端 2.3.11，12,189,537 字节）；SHA-256 见下方。原共存 / 测试版安装包不再公开提供。
 - 构建：`node scripts/build-android.mjs --target=stable`（平板正式版：与共存版共用 Xournal 矢量手写内核与 `vite.mobile.config.ts`，以 `FANTAS_MOBILE_FLAVOR=stable` 输出 `src/stable/assets/www`，再跑 Gradle `:app:assembleStableRelease`）、`--target=tablet`（本地共存版平板，仅内部构建 / 归档保留，不再公开提供）或 `--target=phone`（手机版：自 2.3.3 起解除前端冻结，先跑 `vite.phone.config.ts`——`stripTabletHandwriting` 插件把共享手写模块替换为手机桩并删除手写样式——再跑 Gradle `:app:assemblePhoneRelease`；2.3.4 起手机 epub / Word / PDF 阅读页由 Compose 分页器 `ComposePagerHostImpl.kt` + `ComposeAwareFrameLayout` 承载）。不要用旧 APK 资产覆盖手机端前端目录。OneDrive 公共客户端 ID 配置在 `android/gradle.properties` 的 `onedriveClientId`（不是密钥，可公开内置）。
 - 质量门：`npm run typecheck`（含 `npx tsc --noEmit -p tsconfig.mobile.json`）；`node --test tests/smoke.mjs`（97 项，93 通过，4 条为既有历史失败：58、82、84、95）；`apksigner verify --verbose`。
-- 未验证项：**Fantas ACAx 3.1.18 / Fantas ACAc 2.3.10 尚未做真机端到端实测**（构建机未连接设备）——非 PDF 文档单指滑动翻页、阅读页正文字体切换、Word / PDF 以外重排文档首行缩进、PDF「重构界面 / 原生页面」切换、OneDrive 上传进度百分比与并行上传均需覆盖安装后实测；3.1.16 / 2.3.8 的 OneDrive `Invalid request` 修复亦仍未用真实 Microsoft 账号完成端到端实机验证。3.1.17 / 2.3.9 为未单独三地发布的本地构建，其改动已包含在 3.1.18 / 2.3.10。旧 Neon 云同步数据不自动迁移到 OneDrive。3.1.15 / 2.3.7 及更早版本保持未验证。
+- 未验证项：**Fantas ACAc 2.3.11 尚未做真机端到端实测**（构建机未连接设备）——EPUB / PPTX / Markdown / TXT / DOC / PPT / CAJ 的全格式封面识别、旧文档自动补齐与深色模式封面显示需覆盖安装后实测；3.1.18 / 2.3.10 的非 PDF 文档单指滑动翻页、阅读页正文字体切换、Word / PDF 以外重排文档首行缩进、PDF「重构界面 / 原生页面」切换、OneDrive 上传进度百分比与并行上传亦未真机实测；3.1.16 / 2.3.8 的 OneDrive `Invalid request` 修复亦仍未用真实 Microsoft 账号完成端到端实机验证。3.1.17 / 2.3.9 为未单独三地发布的本地构建，其改动已包含在 3.1.18 / 2.3.10。旧 Neon 云同步数据不自动迁移到 OneDrive。3.1.15 / 2.3.7 及更早版本保持未验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：平板端 Fantas ACAx 3.1.18（build 28，Tag `v3.1.18-35`）；手机端 Fantas ACAc 2.3.10（build 25，Tag `v2.3.10-36`）
+- 当前版本：手机端 Fantas ACAc 2.3.11（build 26，Tag `v2.3.11-37`）；平板端 Fantas ACAx 3.1.18（build 28，Tag `v3.1.18-35`）
+- Fantas ACAc 手机端 2.3.11（`com.fantas.aca.phone`，versionCode 20311）：[Fantas-ACA-Phone-2.3.11-arm64-v26.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.11-37/Fantas-ACA-Phone-2.3.11-arm64-v26.apk)
+  - SHA-256：`E8F4076D5772079BDE49E978A199084A98020107E3224A9EAC99EAEA1060D923`
 - Fantas ACAx 平板端 3.1.18（`com.fantas.aca`，versionCode 30118）：[Fantas-ACA-3.1.18-arm64-v28.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.18-35/Fantas-ACA-3.1.18-arm64-v28.apk)
   - SHA-256：`36A4DBDBAFC6FCC07EB54C7D4A878515CDB6D3DB84CB319F8194AF8286F59C26`
 - Fantas ACAc 手机端 2.3.10（`com.fantas.aca.phone`，versionCode 20310）：[Fantas-ACA-Phone-2.3.10-arm64-v25.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.10-36/Fantas-ACA-Phone-2.3.10-arm64-v25.apk)
@@ -80,6 +82,7 @@
 
 ## 功能
 
+- **全格式文档封面识别（手机端 2.3.11）**：书架为全部支持格式自动识别 / 生成封面：EPUB 按 EPUB3 `cover-image`、EPUB2 `meta name="cover"`、`guide` 封面页、封面文件名候选图、spine 首章封面页与 manifest 竖版图依次识别，纯文字 EPUB 按书名、作者与简介排版；PPTX 取内嵌缩略图或第一页图片，无图时按第一页标题排版；Markdown / TXT 取正文标题与摘要排版；PDF / DOCX 识别失败回退排版封面；DOC / PPT / CAJ 生成带格式配色的标题排版封面；旧文档在书架加载时自动补齐并缓存；原生 EPUB 导入封面改存为 `auto-` 自动封面前缀。
 - **阅读手势、字体、首行缩进与 PDF 界面切换（3.1.18 / 2.3.10）**：修复非 PDF 文档左右翻页模式单指滑动失效——流式阅读器不再把横向手势交给 WebView 抢占，改由阅读器统一处理；阅读页外观面板新增正文字体选择（双端）；除 Word（DOCX / DOC）与 PDF 外，所有重排文档正文段落首行缩进 2em，标题、列表项、引用、图注、章节标签与列表类段落不缩进；PDF 文档工具栏新增「重构界面 / 原生页面」分段开关，平板默认原生页面、重构界面为流式阅读视图（手写保留原生页面），手机默认重构界面、可切回原生页面；OneDrive 云同步新增上传进度百分比与并行上传（3.1.17 / 2.3.9 累积）。
 - **云同步 OneDrive 单快照覆盖并同步删除（3.1.16 / 2.3.8，修复 3.1.15 / 2.3.7 的 `Invalid request`）**：书架左上角「设置 → 云同步」；通过 Microsoft Graph 读写当前登录 Microsoft 账号的 OneDrive 应用专用文件夹（`Apps/Fantas ACA`，scope `Files.ReadWrite.AppFolder`），先 `GET /me/drive/special/approot` 取 item id，之后元数据、上传下载、创建文件夹与上传会话统一走 `/me/drive/items/{id}`，避免个人 OneDrive 对 `special/approot:/...:/content` 返回 400 `invalidRequest`；设备码登录，无需在 App 内输入 Microsoft 密码；云端只保留 `state.json` 全量索引、当前文档 manifest 与按内容哈希命名的原文件，覆盖更新不保留历史版本，`state.json` 使用 ETag 条件写入并在 412/409 时重新合并重试；删除本地文档写入待删除队列并同步写云端删除标记，其他已登录设备下次同步检测到删除标记后删除本地已同步文档，同步结束清理未引用旧文件与旧 manifest（`permanentDelete` 失败回退普通 `DELETE`）；Graph 错误信息带操作阶段；旧 Neon 云同步数据不自动迁移；手机端只读显示手写，不提供手写编辑。
 - **PDF 双指缩放与单指平移重构（平板端 Fantas ACAx 3.1.12）**：双指按下后将当前可见页的 PDF 页面画布与手写矢量笔迹（钢笔 + 荧光笔 darken 混合）烘焙为同一张单层快照位图，缩放期间只变换这一张纹理，正文与笔迹同一坐标系、不重载不闪白；快照几何在异步 SVG 解码前一次性同步采集，修复快速缩放时手写笔迹移位 / 错位；页面窄于屏宽时预览阶段始终水平居中，放大超过屏宽后无缝进入自由平移；离屏页保留已渲染位图，阅读态与手写态共用同一双指手势内核，进入手写不再触发笔迹异步重读。
@@ -104,7 +107,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上，使用系统 Android System WebView。手机端 Fantas ACAc 与平板端 Fantas ACAx 包名不同、独立沙箱，可同时安装。Fantas ACAx 3.1.18（build 28）与 Fantas ACAc 2.3.10（build 25）修复非 PDF 文档单指滑动翻页，阅读页新增正文字体切换，Word / PDF 以外重排文档每段首行缩进 2em，PDF 工具栏新增「重构界面 / 原生页面」开关，并包含 OneDrive 上传进度百分比与并行上传；两包与全部历史同包名同签名，可直接覆盖安装。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存、PDF 重排缓存与已填的思维导图地址，已连接 OneDrive 的设备无需重新登录。云同步需登录自己的 Microsoft 账号（免费账号自带 5 GB OneDrive 空间）；旧 Neon 云端数据不自动迁移。3.1.13 / 2.3.5 本地数据库升级至版本 10（新增 `cloud_sync_state` 表）；3.1.14 / 2.3.6 升级至版本 11（新增 `cloud_pending_deletions` 表）；3.1.15 起不改变数据库版本，不新增系统权限。
+Android 8.0（API 26）及以上，使用系统 Android System WebView。手机端 Fantas ACAc 与平板端 Fantas ACAx 包名不同、独立沙箱，可同时安装。Fantas ACAc 2.3.11（build 26）新增书架全格式文档封面识别与生成，旧文档在书架加载时自动补齐封面；平板端 Fantas ACAx 3.1.18（build 28）保持非 PDF 文档单指滑动翻页、阅读页正文字体切换、Word / PDF 以外重排文档每段首行缩进 2em、PDF 工具栏「重构界面 / 原生页面」开关与 OneDrive 上传进度百分比 / 并行上传。两包与全部历史同包名同签名，可直接覆盖安装。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存、PDF 重排缓存与已填的思维导图地址，已连接 OneDrive 的设备无需重新登录。云同步需登录自己的 Microsoft 账号（免费账号自带 5 GB OneDrive 空间）；旧 Neon 云端数据不自动迁移。3.1.13 / 2.3.5 本地数据库升级至版本 10（新增 `cloud_sync_state` 表）；3.1.14 / 2.3.6 升级至版本 11（新增 `cloud_pending_deletions` 表）；3.1.15 起不改变数据库版本，不新增系统权限。
 
 ## 文档
 
