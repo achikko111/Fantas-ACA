@@ -5,17 +5,21 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：平板端 **Fantas ACAx** 3.1.13（versionCode 30113、build 23，包名 `com.fantas.aca`，应用标签 `Fantas ACAx`；共存版能力已并入 Fantas ACAx，平板端只保留这一个版本）；手机端 **Fantas ACAc** 2.3.5（versionCode 20305、build 20，包名 `com.fantas.aca.phone`，应用标签 `Fantas ACAc`）。
-- 交付产物：`Fantas-ACA-3.1.13-arm64-v23.apk`（Fantas ACAx 平板端 3.1.13，8,978,681 字节）与 `Fantas-ACA-Phone-2.3.5-arm64-v20.apk`（Fantas ACAc 手机端 2.3.5，12,146,941 字节）；SHA-256 见下方。原共存 / 测试版安装包不再公开提供。
+- 当前版本：平板端 **Fantas ACAx** 3.1.14（versionCode 30114、build 24，包名 `com.fantas.aca`，应用标签 `Fantas ACAx`；共存版能力已并入 Fantas ACAx，平板端只保留这一个版本）；手机端 **Fantas ACAc** 2.3.6（versionCode 20306、build 21，包名 `com.fantas.aca.phone`，应用标签 `Fantas ACAc`）。
+- 交付产物：`Fantas-ACA-3.1.14-arm64-v24.apk`（Fantas ACAx 平板端 3.1.14，8,980,029 字节）与 `Fantas-ACA-Phone-2.3.6-arm64-v21.apk`（Fantas ACAc 手机端 2.3.6，12,147,021 字节）；SHA-256 见下方。原共存 / 测试版安装包不再公开提供。
 - 构建：`node scripts/build-android.mjs --target=stable`（平板正式版：与共存版共用 Xournal 矢量手写内核与 `vite.mobile.config.ts`，以 `FANTAS_MOBILE_FLAVOR=stable` 输出 `src/stable/assets/www`，再跑 Gradle `:app:assembleStableRelease`）、`--target=tablet`（本地共存版平板，仅内部构建 / 归档保留，不再公开提供）或 `--target=phone`（手机版：自 2.3.3 起解除前端冻结，先跑 `vite.phone.config.ts`——`stripTabletHandwriting` 插件把共享手写模块替换为手机桩并删除手写样式——再跑 Gradle `:app:assemblePhoneRelease`；2.3.4 起手机 epub / Word / PDF 阅读页由 Compose 分页器 `ComposePagerHostImpl.kt` + `ComposeAwareFrameLayout` 承载）。不要用旧 APK 资产覆盖手机端前端目录。
 - 质量门：`npm run typecheck`（含 `npx tsc --noEmit -p tsconfig.mobile.json`）；`node --test tests/smoke.mjs`（97 项，94 通过，3 条为既有历史失败：58、82、84）；`apksigner verify --verbose`。
-- 未验证项：**Fantas ACAx 3.1.13 / Fantas ACAc 2.3.5 的多设备云同步尚未完成真机双端联调**——注册 / 登录、首次上传下载、分块文件完整性、PDF / 手写笔迹 / AI 问答与高亮笔记 / 阅读进度双向同步、另一台设备擦除与新增笔迹后再同步、自动同步、云端每文档两版本裁剪、手机端只读显示手写笔迹与跨端阅读落位均需在真实设备上逐项复核。3.1.12、3.1.3、2.3.4 及更早历史版本的未验证项保持未验证，不得写成真机已验证。
+- 未验证项：**Fantas ACAx 3.1.14 / Fantas ACAc 2.3.6 的单版本覆盖式云同步与删除同步尚未完成真机双端联调**——注册 / 登录、首次上传下载、分块文件完整性、PDF / 手写笔迹 / AI 问答与高亮笔记 / 阅读进度双向同步、覆盖上传后旧版本与无引用文件分块清理、删除本地文档后云端与另一台设备同步删除、离线删除补同步、自动同步、手机端只读显示手写笔迹与跨端阅读落位均需在真实设备上逐项复核。3.1.13 / 2.3.5 及更早版本的未验证项保持未验证，不得写成真机已验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：平板端 Fantas ACAx 3.1.13（build 23，Tag `v3.1.13-28`）；手机端 Fantas ACAc 2.3.5（build 20，Tag `v2.3.5-27`）
+- 当前版本：平板端 Fantas ACAx 3.1.14（build 24，Tag `v3.1.14-29`）；手机端 Fantas ACAc 2.3.6（build 21，Tag `v2.3.6-30`）
+- Fantas ACAx 平板端 3.1.14（`com.fantas.aca`，versionCode 30114）：[Fantas-ACA-3.1.14-arm64-v24.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.14-29/Fantas-ACA-3.1.14-arm64-v24.apk)
+  - SHA-256：`1327A9E6A9235C58E58E811F67D192C90172136815F428600251F738DAD4FC38`
+- Fantas ACAc 手机端 2.3.6（`com.fantas.aca.phone`，versionCode 20306）：[Fantas-ACA-Phone-2.3.6-arm64-v21.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.6-30/Fantas-ACA-Phone-2.3.6-arm64-v21.apk)
+  - SHA-256：`1E58BEE6E671C1ED47AD46464B9AEEDD2AF865932342BC2D016D89C7B514AEAD`
 - Fantas ACAx 平板端 3.1.13（`com.fantas.aca`，versionCode 30113）：[Fantas-ACA-3.1.13-arm64-v23.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.13-28/Fantas-ACA-3.1.13-arm64-v23.apk)
   - SHA-256：`36A199A9CA7A5D2D42314207A38755BC411CCC568EE7C7803FD2BEE488446CC9`
 - Fantas ACAc 手机端 2.3.5（`com.fantas.aca.phone`，versionCode 20305）：[Fantas-ACA-Phone-2.3.5-arm64-v20.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.5-27/Fantas-ACA-Phone-2.3.5-arm64-v20.apk)
@@ -64,6 +68,7 @@
 
 ## 功能
 
+- **云同步单版本覆盖与删除同步（3.1.14 / 2.3.6）**：书架左上角「设置 → 云同步」；App 直连 Neon Auth 与 Neon Data API，文档本体、笔记、按页矢量手写笔迹、笔记图片与阅读位置随文档整体同步；云端每个文档只保留最新 1 个版本，覆盖上传后自动清理不再被引用的旧 PDF 分块与文件；删除本地文档会记录待删除项并同步删除云端记录与文件，其他登录设备下次同步检测到删除标记后自动删除本地副本；文件经 Neon Postgres `aca_file_chunks` 分块表读写（Data API RPC）；本地数据库版本 11 新增 `cloud_pending_deletions`；手机端只读显示手写，不提供手写编辑。
 - **PDF 双指缩放与单指平移重构（平板端 Fantas ACAx 3.1.12）**：双指按下后将当前可见页的 PDF 页面画布与手写矢量笔迹（钢笔 + 荧光笔 darken 混合）烘焙为同一张单层快照位图，缩放期间只变换这一张纹理，正文与笔迹同一坐标系、不重载不闪白；快照几何在异步 SVG 解码前一次性同步采集，修复快速缩放时手写笔迹移位 / 错位；页面窄于屏宽时预览阶段始终水平居中，放大超过屏宽后无缝进入自由平移；离屏页保留已渲染位图，阅读态与手写态共用同一双指手势内核，进入手写不再触发笔迹异步重读。
 - Xournal 矢量手写内核（平板正式版 Fantas ACAx 3.1.3 起）：平板正式版全面升级为 Xournal++ 风格 SVG 矢量手写，放大依然清晰；阅读态与手写态 PDF 页面零间隙衔接，页间区域可写并跨入相邻页；同一笔跨 PDF 页连续拼接与跨页撤销；修复跨页断笔收锋；像素橡皮与整笔橡皮支持跨页擦除与撤销；修正落笔与运笔实时笔迹显示延迟，手写层改为增量渲染；保留微信拉起、系统分享、Word 修复、导出 PDF、暗色反色与网页小窗。手机版 2.3.3 清理旧手写死代码，见下条。
 - **手机版阅读页 Compose 分页重构与界面整理（2.3.4）**：epub / Word / PDF 阅读页改用 Jetpack Compose 原生 `HorizontalPager` 分页（`ComposePagerContract.kt` + `ComposePagerHostImpl.kt`），每页静态 WebView 透明叠加在 Compose 纸色底上，React 主 WebView 只保留顶栏 / 底栏 / 弹层；原生横滑手势经 `ComposeAwareFrameLayout` 直接驱动 pager，修复此前左右滑动失效、点击侧边翻页文字白闪 / 闪现加载与滑动文字闪烁；页面预热当前页 ±1，保留当前 ±2；删除「外观 → 翻页方式」入口与全部仿真翻页实现（`pageTurn.ts`、3D `rotateY`、阴影层与 `phonePdfSim*` 样式），仅保留左右平滑滑动；手机底部悬浮工具栏改为 62px 高、`border-radius: 999px` 大圆角、实色羊皮纸米白 `#fbf6ea` 胶囊，上移 6px 并加宽至近满屏宽度以完全遮住右下页码，内部图标不变；平板端不受影响。版本号 2.3.3 → 2.3.4（build 19 / versionCode 20304），APK 因 Compose 运行时增至 12,123,145 字节，权限与数据表不变。
@@ -86,7 +91,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上，使用系统 Android System WebView。手机端 Fantas ACAc 与平板端 Fantas ACAx 包名不同、独立沙箱，可同时安装。Fantas ACAx 3.1.13（build 23）在 3.1.12（build 22）基础上新增 Neon 多设备云同步，与 2.3.1 及全部历史平板版同包名同签名，可直接覆盖安装，不再单独发布共存 / 测试版；Fantas ACAc 2.3.5（build 20）与 2.3.4 及全部历史手机版同包名同签名，可直接覆盖安装。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存、PDF 重排缓存与已填的思维导图地址。2.2.5 起可接收系统分享的文档；3.1.3 沿用既有 `<queries>` 包可见性声明，2.3.4 沿用手机隔离构建、原生微信修复与 Compose 分页器；3.1.13 / 2.3.5 本地数据库升级至版本 10（新增 `cloud_sync_state` 表），不新增系统权限。
+Android 8.0（API 26）及以上，使用系统 Android System WebView。手机端 Fantas ACAc 与平板端 Fantas ACAx 包名不同、独立沙箱，可同时安装。Fantas ACAx 3.1.14（build 24）在 3.1.13（build 23）新增 Neon 多设备云同步的基础上改为覆盖式单版本并支持删除同步，与 2.3.1 及全部历史平板版同包名同签名，可直接覆盖安装，不再单独发布共存 / 测试版；Fantas ACAc 2.3.6（build 21）与 2.3.5 及全部历史手机版同包名同签名，可直接覆盖安装，同步改为覆盖式单版本并支持删除同步。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存、PDF 重排缓存与已填的思维导图地址。2.2.5 起可接收系统分享的文档；3.1.3 沿用既有 `<queries>` 包可见性声明，2.3.4 沿用手机隔离构建、原生微信修复与 Compose 分页器；3.1.13 / 2.3.5 本地数据库升级至版本 10（新增 `cloud_sync_state` 表）；3.1.14 / 2.3.6 升级至版本 11（新增 `cloud_pending_deletions` 表），不新增系统权限。
 
 ## 文档
 
