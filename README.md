@@ -5,17 +5,21 @@
 - 类型：Android WebView 应用（React + TypeScript + Vite 前端，Kotlin 原生壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`。
-- 当前版本：平板端 **Fantas ACAx** 3.1.12（versionCode 30112、build 22，包名 `com.fantas.aca`，应用标签 `Fantas ACAx`；共存版能力已并入 Fantas ACAx，平板端只保留这一个版本）；手机端 **Fantas ACAc** 2.3.4（versionCode 20304、build 19，包名 `com.fantas.aca.phone`，应用标签 `Fantas ACAc`）。
-- 交付产物：`Fantas-ACA-3.1.12-arm64-v22.apk`（Fantas ACAx 平板端 3.1.12，8,961,741 字节）与 `Fantas-ACA-Phone-2.3.4-arm64-v19.apk`（Fantas ACAc 手机端 2.3.4，12,123,145 字节）；SHA-256 见下方。原共存 / 测试版安装包不再公开提供。
+- 当前版本：平板端 **Fantas ACAx** 3.1.13（versionCode 30113、build 23，包名 `com.fantas.aca`，应用标签 `Fantas ACAx`；共存版能力已并入 Fantas ACAx，平板端只保留这一个版本）；手机端 **Fantas ACAc** 2.3.5（versionCode 20305、build 20，包名 `com.fantas.aca.phone`，应用标签 `Fantas ACAc`）。
+- 交付产物：`Fantas-ACA-3.1.13-arm64-v23.apk`（Fantas ACAx 平板端 3.1.13，8,978,681 字节）与 `Fantas-ACA-Phone-2.3.5-arm64-v20.apk`（Fantas ACAc 手机端 2.3.5，12,146,941 字节）；SHA-256 见下方。原共存 / 测试版安装包不再公开提供。
 - 构建：`node scripts/build-android.mjs --target=stable`（平板正式版：与共存版共用 Xournal 矢量手写内核与 `vite.mobile.config.ts`，以 `FANTAS_MOBILE_FLAVOR=stable` 输出 `src/stable/assets/www`，再跑 Gradle `:app:assembleStableRelease`）、`--target=tablet`（本地共存版平板，仅内部构建 / 归档保留，不再公开提供）或 `--target=phone`（手机版：自 2.3.3 起解除前端冻结，先跑 `vite.phone.config.ts`——`stripTabletHandwriting` 插件把共享手写模块替换为手机桩并删除手写样式——再跑 Gradle `:app:assemblePhoneRelease`；2.3.4 起手机 epub / Word / PDF 阅读页由 Compose 分页器 `ComposePagerHostImpl.kt` + `ComposeAwareFrameLayout` 承载）。不要用旧 APK 资产覆盖手机端前端目录。
 - 质量门：`npm run typecheck`（含 `npx tsc --noEmit -p tsconfig.mobile.json`）；`node --test tests/smoke.mjs`（97 项，94 通过，3 条为既有历史失败：58、82、84）；`apksigner verify --verbose`。
-- 未验证项：**Fantas ACAx 3.1.12、2.3.4 手机版、2.3.3 / 2.3.2 / 2.3.1 历史手机版、2.3.1 平板正式版均未做真机端到端实测**——3.1.12 平板端的 PDF 双指缩放（带手写笔迹页面缩放流畅度、快速缩放时笔迹是否仍移位、缩放中正文与笔迹对齐 / 不闪白、页面窄于屏宽时居中、放大后自由平移、从 3.1.3 覆盖安装后的数据保留）需在设备上逐项复核；3.1.3 既有的 Xournal 矢量笔迹缩放清晰度、页间书写与同一笔跨页连续、像素 / 整笔橡皮跨页擦除与跨页撤销、实时跟手延迟需在设备上逐项复核；2.3.4 手机版的 Compose 分页真机跟手流畅度、点击左右边缘翻页、中间切工具栏、跨章节翻页、快速连续翻页内存占用、前后台恢复、覆盖安装 2.3.3 / 2.3.2 后书库 / 笔记 / 阅读进度 / PDF 重排缓存 / 思维导图地址 / 全量备份恢复的数据保留、底部羊皮纸胶囊工具栏在不同宽度与深色模式下的观感及页码完全遮挡效果需在设备上逐项复核；2.3.3 手机版覆盖安装 2.3.2 / 2.3.0 后的数据保留、微信检测与「打开微信」拉起（不同微信版本 / 机型）、系统分享接收微信文件需在设备上逐项复核。**2.3.0 未做真机端到端实测**——Word 书架封面（含旧空白缓存重生成）、Word 正文长按 / 拖动 / 手柄选字与悬浮工具栏六按钮及 AI 追问、Word 跨页连续手写与旧分块笔迹迁移、系统分享接收（微信 / QQ / 钉钉 / 文件管理器）、「从微信聊天记录导入」、导出为 PDF（多页 / 手写 / 笔记）均需在设备上逐项复核。2.2.2 及更早历史未验证项保持未验证（手机横屏 / 折叠屏内屏、覆盖升级安装、「选择本地 HTML」窄屏取文件、PDF 彩色扫描件反色观感、真实压感笔锋、OPPO Pencil 2 侧键撤销、CAJ 实文件转换、跨版本全量恢复等），不得写成真机已验证。
+- 未验证项：**Fantas ACAx 3.1.13 / Fantas ACAc 2.3.5 的多设备云同步尚未完成真机双端联调**——注册 / 登录、首次上传下载、分块文件完整性、PDF / 手写笔迹 / AI 问答与高亮笔记 / 阅读进度双向同步、另一台设备擦除与新增笔迹后再同步、自动同步、云端每文档两版本裁剪、手机端只读显示手写笔迹与跨端阅读落位均需在真实设备上逐项复核。3.1.12、3.1.3、2.3.4 及更早历史版本的未验证项保持未验证，不得写成真机已验证。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 
 ## 下载
 
-- 当前版本：平板端 Fantas ACAx 3.1.12（build 22，Tag `v3.1.12-26`）；手机端 Fantas ACAc 2.3.4（build 19，Tag `v2.3.4-25`）
+- 当前版本：平板端 Fantas ACAx 3.1.13（build 23，Tag `v3.1.13-28`）；手机端 Fantas ACAc 2.3.5（build 20，Tag `v2.3.5-27`）
+- Fantas ACAx 平板端 3.1.13（`com.fantas.aca`，versionCode 30113）：[Fantas-ACA-3.1.13-arm64-v23.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.13-28/Fantas-ACA-3.1.13-arm64-v23.apk)
+  - SHA-256：`36A199A9CA7A5D2D42314207A38755BC411CCC568EE7C7803FD2BEE488446CC9`
+- Fantas ACAc 手机端 2.3.5（`com.fantas.aca.phone`，versionCode 20305）：[Fantas-ACA-Phone-2.3.5-arm64-v20.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v2.3.5-27/Fantas-ACA-Phone-2.3.5-arm64-v20.apk)
+  - SHA-256：`A609E7E9D16D5E5966DE1C5A0EE6007C5C53849F887B70E1D6CDE20983F20D2E`
 - Fantas ACAx 平板端 3.1.12（`com.fantas.aca`，versionCode 30112）：[Fantas-ACA-3.1.12-arm64-v22.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.12-26/Fantas-ACA-3.1.12-arm64-v22.apk)
   - SHA-256：`D65692F7554134185F0A05F08BE42A186235838F92040F5AB889B36076674A53`
 - 平板端上一版 3.1.3（`com.fantas.aca`，versionCode 30103）：[Fantas-ACA-3.1.3-arm64-v21.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v3.1.3-23/Fantas-ACA-3.1.3-arm64-v21.apk)
@@ -82,7 +86,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上，使用系统 Android System WebView。手机端 Fantas ACAc 与平板端 Fantas ACAx 包名不同、独立沙箱，可同时安装。Fantas ACAx 3.1.12（build 22）在 3.1.3（build 21）已并入的原共存版手写内核与功能基础上重构 PDF 双指缩放，与 2.3.1 及全部历史平板版同包名同签名，可直接覆盖安装，不再单独发布共存 / 测试版；Fantas ACAc 2.3.4（build 19）与 2.3.3 / 2.3.2 / 2.3.0 及全部历史手机版同包名同签名，可直接覆盖安装。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存、PDF 重排缓存与已填的思维导图地址。2.2.5 起可接收系统分享的文档；3.1.3 沿用既有 `<queries>` 包可见性声明，2.3.4 沿用手机隔离构建、原生微信修复与 Compose 分页器，不新增系统权限，数据库结构未变。
+Android 8.0（API 26）及以上，使用系统 Android System WebView。手机端 Fantas ACAc 与平板端 Fantas ACAx 包名不同、独立沙箱，可同时安装。Fantas ACAx 3.1.13（build 23）在 3.1.12（build 22）基础上新增 Neon 多设备云同步，与 2.3.1 及全部历史平板版同包名同签名，可直接覆盖安装，不再单独发布共存 / 测试版；Fantas ACAc 2.3.5（build 20）与 2.3.4 及全部历史手机版同包名同签名，可直接覆盖安装。覆盖安装保留书库、笔记、手写笔迹（含自动迁移的旧流式分块笔迹）、阅读进度、封面缓存、PDF 重排缓存与已填的思维导图地址。2.2.5 起可接收系统分享的文档；3.1.3 沿用既有 `<queries>` 包可见性声明，2.3.4 沿用手机隔离构建、原生微信修复与 Compose 分页器；3.1.13 / 2.3.5 本地数据库升级至版本 10（新增 `cloud_sync_state` 表），不新增系统权限。
 
 ## 文档
 
