@@ -6,7 +6,7 @@
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`；4.x 重构与版本线：`03_DevLogs/04_4.x_原生重构记录.md`。
 - 当前版本：平板端 **Fantas ACAx** 4.66.4（versionCode 46604，包名 `com.fantas.acax`，应用标签 `Fantas ACAx`）；手机端 **Fantas ACAc** 4.67.6（versionCode 46706，包名 `com.fantas.acac`，应用标签 `Fantas ACAc`）。
-- 交付产物：`Fantas-ACAx-Tablet-4.66.4.apk`（21,100,358 字节）与 `Fantas-ACAc-Phone-4.67.6.apk`（24,284,480 字节）；SHA-256 见下方。
+- 交付产物：`Fantas-ACAx-Tablet-4.66.4.apk`（21,100,358 字节）与 `Fantas-ACAc-Phone-4.67.6.apk`（24,921,263 字节，含新应用图标）；SHA-256 见下方。
 - 重要变更：4.x 全线升级为 Kotlin 原生阅读 / 手写内核，平板与手机包名分别为 `com.fantas.acax` / `com.fantas.acac`，与 3.1.x / 2.3.x（`com.fantas.aca` / `com.fantas.aca.phone`）**不同包名，不能覆盖安装或自动继承旧数据**，旧版仍保留下载，可与新版共存；数据迁移请使用全量备份导出 / 恢复。
 - 构建：平板 `gradle :app:assembleStableRelease --offline`（或用 `node scripts/build-android.mjs --target=stable`）；手机 `gradle :app:assemblePhoneRelease --offline` 或 `node scripts/build-android.mjs --target=phone`（工程自 4.x 起阅读页由 `NativeReaderActivity` 原生内核承载，书架 / 设置仍为冻结前端壳）。
 - 质量门：`npm run typecheck`；`node --test tests/smoke.mjs`（127 项，127 通过）；`apksigner verify --verbose`；`aapt2 dump badging`。
@@ -19,8 +19,9 @@
 - Fantas ACAx 平板端 4.66.4（`com.fantas.acax`，versionCode 46604）：[Fantas-ACAx-Tablet-4.66.4.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.66.4-51/Fantas-ACAx-Tablet-4.66.4.apk)
   - SHA-256：`E98C3F0AB967C75E368153BEF6A7B911E80449150D5FE7B098574D37C9A68B63`
 - Fantas ACAc 手机端 4.67.6（`com.fantas.acac`，versionCode 46706）：[Fantas-ACAc-Phone-4.67.6.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.67.6-50/Fantas-ACAc-Phone-4.67.6.apk)
-  - SHA-256：`C57F5F2BE1254705DA310F407F24B73655652F3FE7991B79148E577A92FA2E73`
+  - SHA-256：`77C36FC5900FD06F29002F08BCCC92E57ED4D0193B10FD9DDC0BF5D8B2587455`
 - 校验清单：[SHA256SUMS.txt](https://github.com/achikko111/Fantas-ACA/releases/download/v4.66.4-51/SHA256SUMS.txt)（58 行 / 6,522 字节，含全部本地归档 APK）
+- 图标更新：手机端 4.67.6 已替换为新版应用图标（legacy / round / adaptive foreground 共 15 个资源），版本号保持 4.67.6 / 46706，应用名、代码与其余资源未改动；平板端 4.66.4 保持不变。
 - 说明：4.66.4 / 4.67.6 与 4.65.0 / 4.49.0 / 4.48.0 / 4.42.2 / 4.41.0 同包名同签名，可直接覆盖安装保留数据；本版累积 4.65.0 之后的超采样高清渲染、中文精细排版、脚注/内链返回栈与预览、选区按句操作、导入字体缺字回退、沉浸式恢复不预留且系统栏悬浮覆盖、二级悬浮窗首帧修复；云同步与备份 schema 未变。与下方 3.1.20 / 2.3.13 及更早版本**不能覆盖安装**，旧版继续保留供下载与迁移备份。
 - 4.x 上一版（4.65.0，与 4.66.4 / 4.67.6 同包名同签名，可覆盖升级）：
 - Fantas ACAx 平板端 4.65.0（`com.fantas.acax`，versionCode 46500）：[Fantas-ACAx-Tablet-4.65.0.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.65.0-49/Fantas-ACAx-Tablet-4.65.0.apk)
