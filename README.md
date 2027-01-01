@@ -5,24 +5,29 @@
 - 类型：Android 原生阅读器应用（Kotlin 自绘书页 / PDF / 手写内核 + React WebView 书架与设置壳）。
 - 活工程：`D:/AI/Platform/Working_area/Wb_area/2026-12-17-15-02-30/moonbeam-ink`（不在本目录内，路径写死在此）。
 - 接手摘要：`00_START_HERE/00_START_HERE.md`；问题与解决方案总表：`03_DevLogs/01_问题与解决方案总表.md`；4.x 重构与版本线：`03_DevLogs/04_4.x_原生重构记录.md`。
-- 当前版本：平板端 **Fantas ACAx** 4.66.22（versionCode 46622，包名 `com.fantas.acax`，应用标签 `Fantas ACAx`）；手机端 **Fantas ACAc** 4.67.24（versionCode 46724，包名 `com.fantas.acac`，应用标签 `Fantas ACAc`）。
-- 交付产物：`Fantas-ACAx-Tablet-4.66.22.apk`（19,367,560 字节）与 `Fantas-ACAc-Phone-4.67.24.apk`（22,593,532 字节）；SHA-256 见下方。
+- 当前版本：平板端 **Fantas ACAx** 4.66.23（versionCode 46623，包名 `com.fantas.acax`，应用标签 `Fantas ACAx`）；手机端 **Fantas ACAc** 4.67.25（versionCode 46725，包名 `com.fantas.acac`，应用标签 `Fantas ACAc`）。
+- 交付产物：`Fantas-ACAx-Tablet-4.66.23.apk`（19,367,560 字节）与 `Fantas-ACAc-Phone-4.67.25.apk`（22,593,528 字节）；SHA-256 见下方。
 - 重要变更：4.x 全线升级为 Kotlin 原生阅读 / 手写内核，平板与手机包名分别为 `com.fantas.acax` / `com.fantas.acac`，与 3.1.x / 2.3.x（`com.fantas.aca` / `com.fantas.aca.phone`）**不同包名，不能覆盖安装或自动继承旧数据**，旧版仍保留下载，可与新版共存；数据迁移请使用全量备份导出 / 恢复。
 - 构建：平板 `gradle :app:assembleStableRelease --offline`（或用 `node scripts/build-android.mjs --target=stable`）；手机 `gradle :app:assemblePhoneRelease --offline` 或 `node scripts/build-android.mjs --target=phone`（工程自 4.x 起阅读页由 `NativeReaderActivity` 原生内核承载，书架 / 设置仍为冻结前端壳）。
 - 质量门：`npm run typecheck`；`node --test tests/smoke.mjs`（127 项，111 通过 / 16 项既有基线失败）；`apksigner verify --verbose`；`aapt2 dump badging`。
-- 未验证项：**Fantas ACAx 4.66.22 / Fantas ACAc 4.67.24 尚未做真机端到端实测**（构建机未连接设备）——网页小窗在全局暗黑下的自反色效果，以及此前暗黑半圆反色动效、长按 0.5s 起选与震动、选区拖动放大镜、主页逐层返回、EPUB/DOCX/AZW/AZW3 加固后的各类真实文档解析及覆盖安装数据保留均需真机复核；4.66.21 / 4.66.4 及更早历史版本的未验证项保持未验证。Gradle lint 离线不可用（缺 `lint-gradle:31.7.3` 缓存），未在本轮执行。
+- 未验证项：**Fantas ACAx 4.66.23 / Fantas ACAc 4.67.25 尚未做真机端到端实测**（构建机未连接设备）——平板手写态长按 0.5s 起选、平板放大镜取景与窗体位置、双端选区工具条精简后的实际观感，以及此前网页小窗自反色、暗黑半圆反色动效、主页逐层返回、EPUB/DOCX/AZW/AZW3 加固后的真实文档解析与覆盖安装数据保留均需真机复核；4.66.22 / 4.66.21 / 4.66.4 及更早历史版本的未验证项保持未验证。Gradle lint 离线不可用（缺 `lint-gradle:31.7.3` 缓存），未在本轮执行。
 - 隐私红线：真实凭据、token、Cookie、密钥库、含令牌日志不进本目录的公开副本，不上传 GitHub 或网站。
 
 ## 下载
 
-- 当前版本：平板端 Fantas ACAx 4.66.22（Tag `v4.66.22-54`，Latest）；手机端 Fantas ACAc 4.67.24（Tag `v4.67.24-53`）
+- 当前版本：平板端 Fantas ACAx 4.66.23（Tag `v4.66.23-55`，Latest）；手机端 Fantas ACAc 4.67.25（Tag `v4.67.25-54`）
+- Fantas ACAx 平板端 4.66.23（`com.fantas.acax`，versionCode 46623）：[Fantas-ACAx-Tablet-4.66.23.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.66.23-55/Fantas-ACAx-Tablet-4.66.23.apk)
+  - SHA-256：`F301A08484A872A433B04064D73EB8ECF272E21B03203B2E5A80CCB2C4FD869E`
+- Fantas ACAc 手机端 4.67.25（`com.fantas.acac`，versionCode 46725）：[Fantas-ACAc-Phone-4.67.25.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.67.25-54/Fantas-ACAc-Phone-4.67.25.apk)
+  - SHA-256：`4C1D9F738D6E1EE5277EADF246E2D97DB0A7FC1F8219173E418562E9E0ACC9C8`
+- 校验清单：[SHA256SUMS.txt](https://github.com/achikko111/Fantas-ACA/releases/download/v4.66.23-55/SHA256SUMS.txt)（140 行，含全部本地归档 APK）
+- 说明：4.66.23 / 4.67.25 与 4.66.22 / 4.67.24、4.66.21 / 4.67.23、4.66.4 / 4.67.6 及此前 4.x 版本同包名同签名，可直接覆盖安装保留数据；本版平板端新增手写态长按选字并修正放大镜取景对准手指，双端选区工具条移除最右「视图 / 识图」入口精简为 5 项，其余主题动效、网页小窗自反色、主页逐层返回、云同步与解析链路均保持不变。与下方 3.1.20 / 2.3.13 及更早版本**不能覆盖安装**，旧版继续保留供下载与迁移备份。
+- 4.x 上一公开版（4.66.22 / 4.67.24，同包名同签名，可覆盖升级）：
 - Fantas ACAx 平板端 4.66.22（`com.fantas.acax`，versionCode 46622）：[Fantas-ACAx-Tablet-4.66.22.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.66.22-54/Fantas-ACAx-Tablet-4.66.22.apk)
   - SHA-256：`C6B4FDD209F18683B144FAADE3390C1B6625F1226B557B55D22776040662E768`
 - Fantas ACAc 手机端 4.67.24（`com.fantas.acac`，versionCode 46724）：[Fantas-ACAc-Phone-4.67.24.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.67.24-53/Fantas-ACAc-Phone-4.67.24.apk)
   - SHA-256：`01DD7E489C39FB50A07D21246ABA68A78B4CF037E2780811B1B9B01370E3D154`
-- 校验清单：[SHA256SUMS.txt](https://github.com/achikko111/Fantas-ACA/releases/download/v4.66.22-54/SHA256SUMS.txt)（138 行，含全部本地归档 APK）
-- 说明：4.66.22 / 4.67.24 与 4.66.21 / 4.67.23、4.66.4 / 4.67.6 及此前 4.x 版本同包名同签名，可直接覆盖安装保留数据；本版增量修复平板与手机网页小窗在全局暗黑下不自反色的问题，其余主题动效、选字与放大镜、工具条精简、主页逐层返回、云同步与解析链路均保持不变。与下方 3.1.20 / 2.3.13 及更早版本**不能覆盖安装**，旧版继续保留供下载与迁移备份。
-- 4.x 上一公开版（4.66.21 / 4.67.23，同包名同签名，可覆盖升级）：
+- 4.x 更早公开版（4.66.21 / 4.67.23，同包名同签名，可覆盖升级）：
 - Fantas ACAx 平板端 4.66.21（`com.fantas.acax`，versionCode 46621）：[Fantas-ACAx-Tablet-4.66.21.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.66.21-53/Fantas-ACAx-Tablet-4.66.21.apk)
   - SHA-256：`847D339AC1737BBBDB38C3908A62C641E736903F8E52C8F44E78EA3F3F53FC6F`
 - Fantas ACAc 手机端 4.67.23（`com.fantas.acac`，versionCode 46723）：[Fantas-ACAc-Phone-4.67.23.apk](https://github.com/achikko111/Fantas-ACA/releases/download/v4.67.23-52/Fantas-ACAc-Phone-4.67.23.apk)
@@ -113,9 +118,11 @@
 
 ## 功能
 
-### Fantas ACAx / ACAc 4.66.22 / 4.67.24（原生阅读器，当前版）
+### Fantas ACAx / ACAc 4.66.23 / 4.67.25（原生阅读器，当前版）
 
-- **4.66.22 / 4.67.24 本版新增**：修复平板与手机端网页小窗在全局暗黑下不自反色的问题（`GlobalInvert.kt` 新增与 `InvertedLinearLayout` 同口径的 `InvertedFrameLayout`，在自身圆角内用 `WHITE / DIFFERENCE` 自反色一次；`WebFloatWindow.kt` 的小窗容器与平板最小化气泡改用它，手机模态遮罩补 `elevation = 1dp` 避免深色遮罩被反成浅灰）。经层级复核，深蓝悬浮工具栏（`dock.elevation = 8dp`）双端均位于反色层之上、配色正常，未改动；正文排版、解析链路与小窗原有拖动 / 缩放 / 最小化逻辑均不变。
+- **4.66.23 / 4.67.25 本版新增**：平板端手写状态下支持手指长按 0.5s 起选并拖动扩选（手写笔落笔与长按 0.5s 临时橡皮手势保持不变，手机端行为不变）；平板端放大镜按 `scaleX/scaleY + translation` 把逻辑画布坐标换算为 View 布局坐标后取景，并用四参数 `show(sx, sy, sx, cy)` 将源中心锁在手指位置、窗体紧邻手指正上方，修正此前取景偏上的问题；双端选区工具条移除最右「四角框框 / 视图（识图）」入口，由 6 项精简为 5 项（翻译 / 解释 / 高亮 / 复制 / 问 AI），AI 面板内其他视觉能力未改动。仅改 2 个源码文件（`NativeReaderView.kt`、`NativeReaderActivity.kt`），排版、手写内核、反色与解析链路零改动。
+
+- **4.66.22 / 4.67.24 累积更新**：修复平板与手机端网页小窗在全局暗黑下不自反色的问题（`GlobalInvert.kt` 新增与 `InvertedLinearLayout` 同口径的 `InvertedFrameLayout`，在自身圆角内用 `WHITE / DIFFERENCE` 自反色一次；`WebFloatWindow.kt` 的小窗容器与平板最小化气泡改用它，手机模态遮罩补 `elevation = 1dp` 避免深色遮罩被反成浅灰）。经层级复核，深蓝悬浮工具栏（`dock.elevation = 8dp`）双端均位于反色层之上、配色正常，未改动；正文排版、解析链路与小窗原有拖动 / 缩放 / 最小化逻辑均不变。
 
 - **4.66.21 / 4.67.23 累积更新（4.66.5–4.66.21 / 4.67.7–4.67.23）**：全局反色仅 Android 10+ 启用、应用内弹窗全部自绘、暗黑逻辑理顺并恢复半圆逐像素反色动效（消除白闪、内存缓存消除设置卡顿）、阅读页返回前台自动重装反色状态；深色模式悬浮工具栏改深蓝配色，进度百分比固定底部工具栏右缘上下居中，连续滚动不显示进度百分比；修复长按 0.5s 起选与拖动扩选在章内非首页失效的坐标问题，起选轻微震动，拖柄缩小，拖动时手指上方显示圆角矩形放大镜（取景正对遮挡行），工具条精简为 6 图标（移除「⋯」四项与「加入笔记」，双击单词查词与生词本保留）；系统返回手势在文件夹详情页与二级弹窗逐层退回主页，仅主页根视图弹退出提示；排序方式云同步自动切换；EPUB href 解码与加密明确提示、DOCX/PPTX 命名空间前缀归一化与 altChunk 兜底、编码识别 BOM 优先、AZW/AZW3 自研解析失败后新增 libmobi v0.12 原生兜底（LGPL-3.0，许可全文随包），PDF 与 CAJ 路径保持原有行为。
 
@@ -154,7 +161,7 @@
 
 ## 安装
 
-Android 8.0（API 26）及以上。Fantas ACAx 平板端（`com.fantas.acax`）与 Fantas ACAc 手机端（`com.fantas.acac`）包名不同、独立沙箱，可同时安装，也可与旧版 3.1.20 / 2.3.13（`com.fantas.aca` / `com.fantas.aca.phone`）共存。4.41.0 为原生阅读器新线首个三地公开版本，4.42.2、4.48.0、4.49.0、4.65.0、4.66.4 / 4.67.6、4.66.21 / 4.67.23 与 4.66.22 / 4.67.24 均与其同包名同签名、可直接覆盖安装保留数据；与旧版 3.1.x / 2.3.x 包名不同，**不能覆盖安装、不会自动继承旧数据**；迁移旧数据请在旧版导出全量备份，再在新版导入，并重新登录 OneDrive / 配置 API Key。应用图标与签名与历史包一致（证书 SHA-1 `cc536f3e22f2ae1baea1d605b3b30d45a58ed80f`），minSdk 26 / targetSdk 35。两个新包均为 ARM 架构（arm64-v8a / armeabi-v7a）。
+Android 8.0（API 26）及以上。Fantas ACAx 平板端（`com.fantas.acax`）与 Fantas ACAc 手机端（`com.fantas.acac`）包名不同、独立沙箱，可同时安装，也可与旧版 3.1.20 / 2.3.13（`com.fantas.aca` / `com.fantas.aca.phone`）共存。4.41.0 为原生阅读器新线首个三地公开版本，4.42.2、4.48.0、4.49.0、4.65.0、4.66.4 / 4.67.6、4.66.21 / 4.67.23、4.66.22 / 4.67.24 与 4.66.23 / 4.67.25 均与其同包名同签名、可直接覆盖安装保留数据；与旧版 3.1.x / 2.3.x 包名不同，**不能覆盖安装、不会自动继承旧数据**；迁移旧数据请在旧版导出全量备份，再在新版导入，并重新登录 OneDrive / 配置 API Key。应用图标与签名与历史包一致（证书 SHA-1 `cc536f3e22f2ae1baea1d605b3b30d45a58ed80f`），minSdk 26 / targetSdk 35。两个新包均为 ARM 架构（arm64-v8a / armeabi-v7a）。
 
 ## 文档
 
